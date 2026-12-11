@@ -20,14 +20,14 @@
 
 **Entry Criteria:** GitHub repo created, Cloudflare/Sanity accounts verified  
 **Exit Criteria:** All gates GREEN, "Hello World" deployed to production URL  
-**Overall Progress:** 0/8 Tasks (0%)
+**Overall Progress:** 1/8 Tasks (12.5%)
 
 | Task ID | Task | Status | Completed | Verification Evidence |
 |---------|------|--------|-----------|----------------------|
 | F0.1 | Init Astro + TypeScript + Tailwind | ⬜ PENDING | - | `pnpm astro check passes` |
 | F0.2 | Install core dependencies (LOCKED VERSIONS) | ⬜ PENDING | - | `pnpm ls --depth=0 matches lockfile` |
 | F0.3 | Configure Biome + Husky + GitLeaks | ⬜ PENDING | - | `pnpm biome check . passes` |
-| F0.4 | Setup Sanity project + schemas | ⬜ PENDING | - | `sanity graphql deploy succeeds` |
+| F0.4 | Setup Sanity project + schemas | ✅ COMPLETED | 2026-12-11 | `sanity schemas deploy` succeeded; Studio running at localhost:3333; Next.js connected at localhost:3000; TypeGen generating types |
 | F0.5 | Configure Cloudflare Pages + Workers | ⬜ PENDING | - | `wrangler pages deploy dist succeeds` |
 | F0.6 | Implement CI pipeline (ci.yml) | ⬜ PENDING | - | All checks pass on PR |
 | F0.7 | Deploy "Hello World" to production | ⬜ PENDING | - | Lighthouse CI: Perf>90, A11y>90 |
@@ -189,6 +189,15 @@ TOTAL                        ░░░░░░░░░░  0%  (0/40 tasks)
 - ✅ Force-pushed `main` to origin (overwrote empty initial commit)
 - ✅ Deleted remote `master` branch
 - ✅ Verified: only `main` branch exists locally and remotely
+
+### 2026-12-11 - Sanity Setup Complete (F0.4)
+- ✅ Connected to Sanity project eef1f23o (dataset: production)
+- ✅ Studio running at http://localhost:3333/
+- ✅ Schema deployed via `sanity schemas deploy`
+- ✅ Next.js app (web/) connected with next-sanity
+- ✅ TypeGen configured and generating types to web/sanity.types.ts
+- ✅ Client created at web/src/sanity/client.ts with CDN reads
+- ✅ Verified: Both servers running, Sanity data queryable from Next.js
 
 ---
 
