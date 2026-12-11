@@ -20,14 +20,15 @@
 
 **Entry Criteria:** GitHub repo created, Cloudflare/Sanity accounts verified  
 **Exit Criteria:** All gates GREEN, "Hello World" deployed to production URL  
-**Overall Progress:** 1/8 Tasks (12.5%)
+**Overall Progress:** 2/8 Tasks (25%)
 
 | Task ID | Task | Status | Completed | Verification Evidence |
 |---------|------|--------|-----------|----------------------|
 | F0.1 | Init Astro + TypeScript + Tailwind | ⬜ PENDING | - | `pnpm astro check passes` |
 | F0.2 | Install core dependencies (LOCKED VERSIONS) | ⬜ PENDING | - | `pnpm ls --depth=0 matches lockfile` |
 | F0.3 | Configure Biome + Husky + GitLeaks | ⬜ PENDING | - | `pnpm biome check . passes` |
-| F0.4 | Setup Sanity project + schemas | ✅ COMPLETED | 2026-12-11 | `sanity schemas deploy` succeeded; Studio running at localhost:3333; Next.js connected at localhost:3000; TypeGen generating types |
+| F0.4 | Setup Sanity project + schemas | ✅ COMPLETED | 2026-12-12 | `sanity schemas deploy` succeeded; Studio running at localhost:3333; Next.js connected at localhost:3000; TypeGen generating types |
+| F0.4a | Add portfolio schema types (project, testimonial, siteSettings) | ✅ COMPLETED | 2026-12-12 | Schema types created in studio/schemaTypes/; schema.json extracted; deployed to Sanity; TypeGen generated 19 types to web/sanity.types.ts |
 | F0.5 | Configure Cloudflare Pages + Workers | ⬜ PENDING | - | `wrangler pages deploy dist succeeds` |
 | F0.6 | Implement CI pipeline (ci.yml) | ⬜ PENDING | - | All checks pass on PR |
 | F0.7 | Deploy "Hello World" to production | ⬜ PENDING | - | Lighthouse CI: Perf>90, A11y>90 |
@@ -198,6 +199,15 @@ TOTAL                        ░░░░░░░░░░  0%  (0/40 tasks)
 - ✅ TypeGen configured and generating types to web/sanity.types.ts
 - ✅ Client created at web/src/sanity/client.ts with CDN reads
 - ✅ Verified: Both servers running, Sanity data queryable from Next.js
+
+### 2026-12-12 - Portfolio Schema Types Added (F0.4a)
+- ✅ Created `project.ts` - Project document with title, slug, description, thumbnail, heroVideo, gallery, category, tags, client, role, tools, featured, publishedAt, seo
+- ✅ Created `testimonial.ts` - Testimonial document with quote, authorName, authorTitle, authorImage, project reference, rating, rank, featured
+- ✅ Created `siteSettings.ts` - Singleton for global site config (hero, about, contact, footer, seo, analytics)
+- ✅ Updated `index.ts` to export all three types
+- ✅ Schema extracted to `studio/schema.json` 
+- ✅ Deployed to Sanity via `sanity schemas deploy`
+- ✅ TypeGen generated 19 schema types to `web/sanity.types.ts`
 
 ---
 
