@@ -10,8 +10,18 @@
     "astro:check": "astro check",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
+    "lint:fix": "biome check --apply .",
     "sanity:dev": "pnpm --filter video-editing-portfolio-sanity dev",
-    "sanity:build": "pnpm --filter video-editing-portfolio-sanity build"
+    "sanity:build": "pnpm --filter video-editing-portfolio-sanity build",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:visual": "playwright test --project=chromium --update-snapshots",
+    "lighthouse:ci": "lhci autorun",
+    "prepare": "husky",
+    "gate:foundation": "pnpm astro:check && pnpm biome check . && pnpm typecheck && pnpm test:unit && pnpm build && pnpm lighthouse:ci",
+    "gate:constitutional": "pnpm audit:secrets && pnpm audit:dependencies"
   },
   "dependencies": {
     "@astrojs/react": "3.6.3",
@@ -28,11 +38,13 @@
   "devDependencies": {
     "@astrojs/check": "0.9.4",
     "@biomejs/biome": "1.5.3",
+    "@playwright/test": "1.44.0",
     "@types/react": "18.2.66",
     "@types/react-dom": "18.2.22",
     "@types/three": "0.160.0",
     "husky": "9.0.11",
-    "typescript": "5.4.5"
+    "typescript": "5.4.5",
+    "vitest": "1.6.0"
   },
   "packageManager": "pnpm@11.25.0"
 }

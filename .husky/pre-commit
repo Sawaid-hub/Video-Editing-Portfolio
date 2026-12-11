@@ -1,0 +1,19 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# 1. Biome format + lint (auto-fix)
+pnpm biome check --apply --files-ignore-unknown=true .
+
+# 2. TypeScript strict check
+pnpm typecheck
+
+# 3. GitLeaks secret scan (if installed)
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --verbose --redact
+else
+  echo "⚠️  gitleaks not installed. Install with: brew install gitleaks"
+  echo "   Skipping secret scan..."
+fi
+
+# 4. Conventional commit message (optional, requires commitlint)
+# npx commitlint --edit "$1"

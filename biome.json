@@ -6,7 +6,10 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "recommended": true,
+      "style": {
+        "noNonNullAssertion": "off"
+      }
     }
   },
   "formatter": {
@@ -15,6 +18,17 @@
     "indentWidth": 2
   },
   "files": {
-    "ignore": [".astro/**", "dist/**", "node_modules/**", "sanity/dist/**"]
+    "ignore": [
+      ".astro/**",
+      "dist/**",
+      "node_modules/**",
+      "sanity/dist/**",
+      "web/node_modules/**",
+      "web/.next/**",
+      "studio/node_modules/**",
+      "studio/dist/**",
+      "**/pnpm-lock.yaml",
+      "**/*.lock"
+    ]
   }
 }

@@ -1,0 +1,76 @@
+name: Video Optimization Pipeline
+on:
+  push:
+    paths:
+      - 'assets/videos/**'
+      - 'public/videos/**'
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: 'Path to video file to optimize'
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  optimize:
+    name: Optimize Video
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Setup FFmpeg
+        uses: FedericoCarboni/setup-ffmpeg@v2
+      - name: Get video files
+        id: files
+        run: |
+          if [ -n "${{ github.event.inputs.video_path }}" ]; then
+            echo "files=${{ github.event.inputs.video_path }}" >> $GITHUB_OUTPUT
+          else
+            find assets/videos public/videos -type f \( -name "*.mp4" -o -name "*.mov" -o -name "*.mkv" -o -name "*.webm" \) 2>/dev/null | head -20 | jq -R -s -c 'split("\n")[:-1]' > video_files.json
+            echo "files=$(cat video_files.json)" >> $GITHUB_OUTPUT
+          fi
+      - name: Optimize videos
+        if: steps.files.outputs.files != '[]'
+        run: |
+          for file in $(echo '${{ steps.files.outputs.files }}' | jq -r '.[]'); do
+            echo "Processing $file"
+            basename=$(basename "$file" | sed 's/\.[^.]*$//')
+            dir=$(dirname "$file")
+            output_dir="optimized/$dir"
+            mkdir -p "$output_dir"
+            
+            # MP4 (H.264) - CRF 28, slow preset, faststart
+            ffmpeg -y -i "$file" \
+              -c:v libx264 -crf 28 -preset slow \
+              -c:a aac -b:a 128k \
+              -movflags +faststart \
+              -vf "scale='min(1920,iw)':-2" \
+              "$output_dir/${basename}.mp4"
+            
+            # WebM (VP9) - CRF 30
+            ffmpeg -y -i "$file" \
+              -c:v libvpx-vp9 -crf 30 -b:v 0 \
+              -c:a libopus -b:a 128k \
+              -vf "scale='min(1920,iw)':-2" \
+              "$output_dir/${basename}.webm"
+            
+            # Poster at 10%
+            ffmpeg -y -i "$file" -ss 10% -vframes 1 "$output_dir/${basename}-poster.jpg"
+            
+            echo "Optimized: $output_dir/${basename}.mp4, .webm, -poster.jpg"
+          done
+      - name: Upload optimized artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimized-videos
+          path: optimized/
+          retention-days: 7
+      - name: Upload to Sanity (if configured)
+        if: env.SANITY_AUTH_TOKEN != ''
+        run: |
+          echo "Sanity upload not yet implemented - requires Sanity CLI with token"
+          # npx sanity@latest assets upload optimized/ --project ${{ secrets.SANITY_PROJECT_ID }} --dataset production
