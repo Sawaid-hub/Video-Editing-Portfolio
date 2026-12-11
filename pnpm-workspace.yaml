@@ -1,0 +1,8 @@
+packages:
+  - .
+  - sanity
+
+allowBuilds:
+  '@biomejs/biome': true
+  esbuild: true
+  sharp: true

@@ -1,0 +1,19 @@
+{
+  "name": "video-editing-portfolio-sanity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck sanity.config.ts sanity.cli.ts schemaTypes/index.ts schemaTypes/project.ts schemaTypes/testimonial.ts schemaTypes/siteSettings.ts"
+  },
+  "dependencies": {
+    "sanity": "3.99.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.4.5"
+  }
+}
